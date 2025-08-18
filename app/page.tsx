@@ -11,6 +11,7 @@ import Resultados from "./components/Resultados"
 import Servicios from "./components/Servicios"
 import Testimonios from "./components/Testimonios"
 import Footer from "./components/Footer"
+import ChatbotModal from "./components/ChatbotModal"
 
 // Dynamically import components that might cause issues
 const LogosClientes = dynamic(() => import("./components/LogosClientes"), { ssr: false })
@@ -88,6 +89,7 @@ export default function Home() {
           <ReservarLlamada />
         </ErrorBoundary>
       </main>
+      <ChatbotModal />
       <ErrorBoundary FallbackComponent={ErrorFallback}>
         <Footer />
       </ErrorBoundary>
