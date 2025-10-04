@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { X, Calendar, ArrowLeft } from "lucide-react"
+import { useEffect } from "react"
+import { X, CheckCircle, Clock } from "lucide-react"
 
 interface FormModalProps {
   isOpen: boolean
@@ -9,10 +9,6 @@ interface FormModalProps {
 }
 
 export default function FormModal({ isOpen, onClose }: FormModalProps) {
-  const [showCalendly, setShowCalendly] = useState(false)
-  const calendlyUrl =
-    "https://calendly.com/keiijakvisuals/30min?background_color=f5f5f5&text_color=1a1a1a&primary_color=e50914"
-
   // Cerrar modal con la tecla Escape
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {
@@ -34,97 +30,76 @@ export default function FormModal({ isOpen, onClose }: FormModalProps) {
     }
   }, [isOpen, onClose])
 
-  // Resetear el estado cuando se cierra el modal
-  useEffect(() => {
-    if (!isOpen) {
-      setShowCalendly(false)
-    }
-  }, [isOpen])
-
-  const handleAgendarLlamada = () => {
-    setShowCalendly(true)
-  }
-
-  const handleVolverAlFormulario = () => {
-    setShowCalendly(false)
-  }
-
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col relative">
+    <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl my-8 flex flex-col relative">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 z-10"
+          className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 z-10 bg-white rounded-full p-2 shadow-lg"
           aria-label="Cerrar formulario"
         >
-          <X className="w-8 h-8" />
+          <X className="w-6 h-6" />
         </button>
 
-        {showCalendly ? (
-          <>
-            <div className="p-6 bg-[#E50914] text-white rounded-t-lg flex items-center">
-              <button
-                onClick={handleVolverAlFormulario}
-                className="mr-4 p-2 hover:bg-[#B81D24] rounded-full transition-colors"
-                aria-label="Volver al formulario"
-              >
-                <ArrowLeft className="w-6 h-6" />
-              </button>
-              <div>
-                <h2 className="text-2xl font-bold">Agenda tu Llamada de Descubrimiento</h2>
-                <p className="mt-2">Selecciona la fecha y hora que mejor te convenga</p>
-              </div>
+        {/* Header atractivo */}
+        <div className="bg-gradient-to-r from-[#E50914] to-[#B81D24] text-white rounded-t-2xl p-8">
+          <div className="flex items-center justify-center mb-4">
+            <div className="bg-white text-[#E50914] px-4 py-2 rounded-full text-sm font-bold animate-pulse">
+              🔥 ESPACIOS LIMITADOS
             </div>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-3">¡Da el Primer Paso hacia tu Éxito!</h2>
+          <p className="text-lg text-center max-w-2xl mx-auto">
+            Completa este formulario y te responderemos en menos de 24 horas para comenzar tu proceso de desarrollo de
+            marca personal
+          </p>
+        </div>
 
-            <div className="flex-grow overflow-auto">
-              <iframe
-                src={calendlyUrl}
-                width="100%"
-                height="100%"
-                frameBorder="0"
-                className="block w-full min-h-[600px]"
-              >
-                Cargando Calendly...
-              </iframe>
+        {/* Beneficios rápidos */}
+        <div className="bg-gray-50 p-4 grid grid-cols-2 gap-4 border-b border-gray-200">
+          <div className="flex items-center space-x-2">
+            <div className="bg-green-100 rounded-full p-2">
+              <CheckCircle className="w-5 h-5 text-green-600" />
             </div>
-          </>
-        ) : (
-          <>
-            <div className="p-6 bg-[#E50914] text-white rounded-t-lg">
-              <h2 className="text-2xl font-bold">Aplicación para Desarrollo de Marca Personal</h2>
-              <p className="mt-2">Completa este formulario para comenzar tu proceso de desarrollo de marca personal</p>
+            <span className="text-sm font-semibold text-gray-700">Sin compromiso</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="bg-blue-100 rounded-full p-2">
+              <Clock className="w-5 h-5 text-blue-600" />
             </div>
+            <span className="text-sm font-semibold text-gray-700">Respuesta en 24h</span>
+          </div>
+        </div>
 
-            <div className="flex-grow overflow-auto">
-              <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLScQj7tHdbdJ5OEORGfuY_q5I4x3pmR8V4pCmEDtXg_LnuRK0A/viewform?embedded=true"
-                width="100%"
-                height="100%"
-                frameBorder="0"
-                className="block w-full min-h-[500px]"
-              >
-                Cargando formulario...
-              </iframe>
-            </div>
+        {/* Formulario */}
+        <div className="flex-grow overflow-auto max-h-[60vh]">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLScQj7tHdbdJ5OEORGfuY_q5I4x3pmR8V4pCmEDtXg_LnuRK0A/viewform?embedded=true"
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            className="block w-full min-h-[500px]"
+          >
+            Cargando formulario...
+          </iframe>
+        </div>
 
-            <div className="p-6 bg-gray-100 rounded-b-lg">
-              <div className="flex flex-col md:flex-row items-center justify-between">
-                <p className="text-gray-700 font-bold text-xl mb-4 md:mb-0 md:mr-4">
-                  Después de enviar el formulario, puedes agendar directamente tu llamada de descubrimiento:
-                </p>
-                <button
-                  onClick={handleAgendarLlamada}
-                  className="flex items-center bg-[#E50914] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#B81D24] transition-all duration-300 transform hover:scale-105 shadow-md whitespace-nowrap"
-                >
-                  <Calendar className="w-5 h-5 mr-2" />
-                  <span className="inline-block">Agendar Llamada</span>
-                </button>
-              </div>
-            </div>
-          </>
-        )}
+        {/* Footer motivacional */}
+        <div className="bg-[#2A2A2A] text-white p-6 rounded-b-2xl text-center">
+          <p className="font-bold text-lg mb-2">🚀 Después de enviar el formulario</p>
+          <p className="text-sm text-gray-300">
+            Nos pondremos en contacto contigo en menos de 24 horas para diseñar la estrategia perfecta que transformará
+            tu marca personal
+          </p>
+          <p className="text-xs text-gray-400 mt-3">
+            ¿Problemas?{" "}
+            <a href="mailto:keiijakvisuals@gmail.com" className="text-[#E50914] hover:underline">
+              keiijakvisuals@gmail.com
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   )

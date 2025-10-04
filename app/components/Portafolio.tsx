@@ -36,7 +36,6 @@ export default function Portafolio() {
   const [mutedStates, setMutedStates] = useState<boolean[]>(elementosPortafolio.map(() => true))
   const [progress, setProgress] = useState<number[]>(elementosPortafolio.map(() => 0))
   const [videoErrors, setVideoErrors] = useState<boolean[]>(elementosPortafolio.map(() => false))
-  const [videoReady, setVideoReady] = useState<boolean[]>(elementosPortafolio.map(() => false))
   const videoRefs = useRef<(HTMLVideoElement | null)[]>(elementosPortafolio.map(() => null))
 
   const handleVideoError = useCallback((index: number) => {
@@ -48,22 +47,23 @@ export default function Portafolio() {
     })
   }, [])
 
-  const handleVideoLoaded = useCallback((index: number) => {
-    const video = videoRefs.current[index]
-    if (video) {
-      setVideoReady((prev) => {
-        const newReady = [...prev]
-        newReady[index] = true
-        return newReady
-      })
-    }
-  }, [])
-
-  // Efecto para cargar los videos cuando el componente se monta
+  // Cargar el primer frame de cada video
   useEffect(() => {
     videoRefs.current.forEach((video, index) => {
       if (video) {
+        video.preload = "metadata"
+
+        const handleLoadedMetadata = () => {
+          // Ir al primer frame visible (0.1 seg para evitar negro)
+          video.currentTime = 0.1
+        }
+
+        video.addEventListener("loadedmetadata", handleLoadedMetadata)
         video.load()
+
+        return () => {
+          video.removeEventListener("loadedmetadata", handleLoadedMetadata)
+        }
       }
     })
   }, [])
@@ -132,7 +132,6 @@ export default function Portafolio() {
       if (video && video.duration && progressBar) {
         const rect = progressBar.getBoundingClientRect()
 
-        // Detectar si es un evento táctil o de mouse
         let clientX: number
         if ("touches" in event && event.touches.length > 0) {
           clientX = event.touches[0].clientX
@@ -173,7 +172,7 @@ export default function Portafolio() {
                   </div>
                 ) : (
                   <>
-                    {/* Video Element */}
+                    {/* Video Element - SIEMPRE VISIBLE para mostrar el primer frame */}
                     <video
                       ref={(el) => (videoRefs.current[index] = el)}
                       className="absolute inset-0 w-full h-full object-cover"
@@ -182,7 +181,6 @@ export default function Portafolio() {
                       playsInline
                       preload="metadata"
                       onError={() => handleVideoError(index)}
-                      onLoadedMetadata={() => handleVideoLoaded(index)}
                       onTimeUpdate={() => updateProgress(index)}
                       onPlay={() => setPlayingVideo(index)}
                       onPause={() => {
@@ -205,7 +203,7 @@ export default function Portafolio() {
                     {/* Play/Pause Overlay */}
                     <div
                       className={`absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center transition-opacity duration-300 ${
-                        playingVideo === index ? "opacity-0" : "opacity-100 group-hover:opacity-100"
+                        playingVideo === index ? "opacity-0 pointer-events-none" : "opacity-100"
                       }`}
                     >
                       <button
@@ -223,7 +221,7 @@ export default function Portafolio() {
 
                     {/* Progress Bar */}
                     <div
-                      className="absolute bottom-0 left-0 w-full h-4 bg-black bg-opacity-50 cursor-pointer touch-manipulation"
+                      className="absolute bottom-0 left-0 w-full h-4 bg-black bg-opacity-50 cursor-pointer touch-manipulation z-10"
                       onClick={(e) => handleProgressBarClick(index, e)}
                       onTouchEnd={(e) => {
                         e.preventDefault()
@@ -234,13 +232,12 @@ export default function Portafolio() {
                         className="h-full bg-[#E50914] transition-all duration-150 relative"
                         style={{ width: `${progress[index]}%` }}
                       >
-                        {/* Círculo en el extremo de la barra de progreso */}
                         <div className="absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-md border-2 border-[#E50914]"></div>
                       </div>
                     </div>
 
                     {/* Controls */}
-                    <div className="absolute bottom-4 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute bottom-4 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
                       <button
                         className="p-2 bg-black bg-opacity-70 rounded-full hover:bg-opacity-90 transition-all duration-300"
                         onClick={(e) => {
