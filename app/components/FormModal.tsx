@@ -52,8 +52,8 @@ export default function FormModal({ isOpen, onClose }: FormModalProps) {
           </div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-3">¡Da el Primer Paso hacia tu Éxito!</h2>
           <p className="text-lg text-center max-w-2xl mx-auto">
-            Completa este formulario y te responderemos en menos de 24 horas para comenzar tu proceso de desarrollo de
-            marca personal
+            Completa este formulario (solo toma 5 minutos) y te responderemos en menos de 24 horas para comenzar tu
+            proceso de desarrollo de marca personal
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function FormModal({ isOpen, onClose }: FormModalProps) {
             <div className="bg-blue-100 rounded-full p-2">
               <Clock className="w-5 h-5 text-blue-600" />
             </div>
-            <span className="text-sm font-semibold text-gray-700">Respuesta en 24h</span>
+            <span className="text-sm font-semibold text-gray-700">Solo 5 minutos</span>
           </div>
         </div>
 

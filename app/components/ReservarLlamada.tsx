@@ -27,7 +27,7 @@ export default function ReservarLlamada() {
             {/* Banner superior del formulario */}
             <div className="bg-gradient-to-r from-[#E50914] to-[#B81D24] text-white p-6 text-center">
               <h3 className="text-2xl md:text-3xl font-bold mb-2">👇 Completa el Formulario Ahora 👇</h3>
-              <p className="text-lg">Solo toma 2 minutos • Respuesta garantizada en menos de 24 horas</p>
+              <p className="text-lg">Solo toma 5 minutos • Respuesta garantizada en menos de 24 horas</p>
             </div>
 
             {/* Formulario */}
